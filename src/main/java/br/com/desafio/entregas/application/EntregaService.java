@@ -5,6 +5,7 @@ import br.com.desafio.entregas.domain.EntregaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EntregaService {
@@ -21,11 +22,21 @@ public class EntregaService {
     }
 
     @Transactional(readOnly = true)
+    public List<Entrega> listarPaginaComVolumes(int pagina, int tamanho) {
+        return repo.listarPaginaComVolumes(pagina, tamanho);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Entrega> buscarPorId(Long id) {
+        return repo.buscarPorId(id);
+    }
+
+    @Transactional(readOnly = true)
     public int totalVolumesDeTodos() {
-        int x = 0;
+        int totalVolumes = 0;
         for (Entrega entidade : repo.listarTodosComVolumes()) {
-            x += entidade.getVolumes().size();
+            totalVolumes += entidade.getVolumes().size();
         }
-        return x;
+        return totalVolumes;
     }
 }
